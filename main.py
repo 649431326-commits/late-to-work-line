@@ -21,6 +21,10 @@ def validate(text: str) -> None:
         raise ValueError("entry must be a single line")
     if text != text.strip():
         raise ValueError("entry must not have leading/trailing white space")
+    if "\t" in text or any(ord(ch) < 32 for ch in text):
+        raise ValueError("entry must not contain tabs or control characters")
+    if "  " in text:
+        raise ValueError("entry must not contain double spaces")
     text.encode("utf-8")  # must be UTF-8 encodable
 
 
